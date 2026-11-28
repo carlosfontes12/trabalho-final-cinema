@@ -220,7 +220,6 @@ public class FuncoesCliente {
             int livres = mostrarMapa(nomeSala, matrizSala);
 
             if (livres == 0) {
-                // sala cheia: informar e regressar ao menu
                 System.out.println("Não há lugares disponíveis na sala " + nomeSala);
             } else {
                 System.out.println("Há " + livres + " lugares disponíveis na sala " + nomeSala);
@@ -238,35 +237,52 @@ public class FuncoesCliente {
                     }
                 } while (quantidadeBilhetes < 1 || quantidadeBilhetes > livres);
 
+                String lugarReservados = "";
                 // pedir a fila para cada bilhete
                 for (int i = 0; i < quantidadeBilhetes; i++) {
-
                     System.out.println("Bilhete: " + (i + 1));
-                    System.out.print("Introduza a fila: ");
-                    String fila = sc.next();
+                    boolean lugarAceite = false;
 
-                    int posicaoFila = -1;
-                    // verificar se a fila introduzida é válida
-                    for (int j = 0; j < linhaSala.length; j++) {
-                        if (linhaSala[j].equals(fila)) {
-                            posicaoFila = j;
+                    do {
+                        System.out.print("Introduza a fila: ");
+                        String fila = sc.next();
+
+                        int posicaoFila = -1;
+                        // verificar se a fila introduzida é válida
+                        for (int j = 0; j < linhaSala.length; j++) {
+                            if (linhaSala[j].equals(fila)) {
+                                posicaoFila = j;
+                            }
                         }
-                    }
-                    if (posicaoFila == -1) {
-                        System.out.println("Fila inválida: " + fila);
-                    } else {
-                        System.out.println("Fila válida: " + linhaSala[posicaoFila]);
-                    }
+                        if (posicaoFila == -1) {
+                            System.out.println("Fila inválida: " + fila);
+                        } else {
+                            System.out.println("Fila válida: " + linhaSala[posicaoFila]);
+                        }
+                        // pedir o lugar para cada bilhete
+                        System.out.print("Introduza o lugar: ");
+                        int lugar = sc.nextInt();
+                        int posicaoLugar = lugar - 1;
 
-                    System.out.print("Introduza o lugar: ");
-                    int lugar = sc.nextInt();
-
+                        if (posicaoFila == -1 || posicaoFila >= matrizSala.length
+                                || posicaoLugar < 0 || posicaoLugar >= matrizSala[0].length) {
+                            System.out.println("Lugar inválido.");
+                        } else if (matrizSala[posicaoFila][posicaoLugar].equals("1")) {
+                            System.out.println("Lugar indisponivel. Escolha outro lugar.");
+                        } else {
+                            matrizSala[posicaoFila][posicaoLugar] = "1";
+                            System.out.println("Lugar selecionado.");
+                            lugarAceite = true;
+                            lugarReservados += linhaSala[posicaoFila] + (posicaoLugar + 1) + ", ";
+                        }
+                    } while (!lugarAceite);
                 }
-            
+                escreverMatriz(caminhoFicheiro, matrizSala, ";");
+                System.out.println("***** Reserva concluída *****");
+                System.out.println("Sala: " + nomeSala + "| Lugares: " + lugarReservados + "| Total: " + quantidadeBilhetes);
             }
         } catch (FileNotFoundException e) {
             System.out.println("Erro: Ficheiro da sala não encontrado.");
         }
-
     }
 }
