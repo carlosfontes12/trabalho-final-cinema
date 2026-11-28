@@ -7,8 +7,8 @@ import java.util.Scanner;
 
 public class BibliotecaFicheiros {
 
-    /**
-     * contar colunas do ficheiro
+    /** Funçao que conta o numero de colunas do ficheiro
+     * 
      *
      * @param caminho para o ficheiro
      * @param separador usado
@@ -27,9 +27,9 @@ public class BibliotecaFicheiros {
         return cabecalhoSeparado.length;
     }
 
-    /**
-     * Função que lê o conteúdo de um ficheiro para uma matriz, excluindo
+    /** Função que lê o conteúdo de um ficheiro para uma matriz, excluindo
      * cabeçalho
+     * 
      *
      * @param caminho Caminho para o ficheiro
      * @return Matriz (String) c/ o conteúdo do ficheiro
@@ -65,8 +65,8 @@ public class BibliotecaFicheiros {
         return matriz;
     }
 
-    /**
-     * Função que imprime uma matriz na consola
+    /** Função que imprime uma matriz
+     * 
      *
      * @param matriz Matriz a ser impressa
      */
@@ -81,8 +81,8 @@ public class BibliotecaFicheiros {
         }
     }
 
-    /**
-     * Função que imprime um ficheiro na consola
+    /** Função que imprime um ficheiro
+     * 
      *
      * @param caminho Caminho para o ficheiro a ser impresso (com extensão:
      * .txt, .csv, etc)
@@ -100,8 +100,8 @@ public class BibliotecaFicheiros {
         sc.close();
     }
 
-    /**
-     * Função que escreve, num ficheiro, algum conteúdo
+    /**Função que escreve, num ficheiro
+     * 
      *
      * @param caminho Caminho para o ficheiro a ser escrito
      * @param conteudo Conteúdo que queremos escrever
@@ -204,9 +204,9 @@ public class BibliotecaFicheiros {
 
     }
 
-    /**
-     * Lê um ficheiro CSV e retorna o seu conteúdo como uma matriz de strings
+    /**Lê um ficheiro CSV e retorna o seu conteúdo como uma matriz de strings
      * sem cabeçalho.
+     *
      *
      * @param caminho do ficheiro CSV
      * @param separador utilizado no ficheiro CSV
@@ -240,9 +240,9 @@ public class BibliotecaFicheiros {
         return matriz;
     }
 
-    /**
-     * Escreve uma matriz de strings num ficheiro CSV utilizando o separador
+    /**Escreve uma matriz de strings num ficheiro CSV utilizando o separador
      * especificado.
+     *
      *
      * @param caminho caminho do ficheiro CSV onde a matriz será escrita
      * @param matriz matriz de strings a ser escrita no ficheiro CSV

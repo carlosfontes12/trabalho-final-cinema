@@ -1,8 +1,5 @@
 package Menus;
 
-import Funcoes.FuncoesAdmin;
-import Funcoes.FuncoesCliente;
-
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.InputMismatchException;
@@ -11,8 +8,8 @@ import java.util.Scanner;
 
 public class MenuInicial {
 
-    /**
-     * Exibe o copyright do sistema.
+    /**Exibe o copyright
+     * 
      */
     public static void mostrarCopyright() {
         File ficheiro = new File("GrandeEcra/GrandeEcra_Ficheiros/GrandeEcra_Copyright.txt");
@@ -29,9 +26,8 @@ public class MenuInicial {
         }
     }
 
-    /**
-     * Exibe o menu inicial do sistema e permite ao utilizador escolher entre
-     * ADMIN, CLIENTE ou SAIR.
+    /**Exibe o menu inicial
+     * 
      */
     public static void menuInicial() {
 
@@ -51,7 +47,7 @@ public class MenuInicial {
             System.out.println("\n===============================\n");
 
             // Solicita ao utilizador que escolha uma opção do menu
-            // Tenta ler a opção do utilizador, tratando exceções caso a entrada não seja um número
+            
             try {
                 System.out.print("Escolha uma opção: ");
                 op = input.nextInt();
@@ -59,7 +55,7 @@ public class MenuInicial {
                 System.out.println("Opção inválida, por favor insira um número!");
                 input.next(); // limpar o buffer do scanner
 
-                //-1 indica leitura inválida, para o switch não ser executado
+                // para o switch nao ser executado
                 op = -1;
             }
             if (op != -1) {

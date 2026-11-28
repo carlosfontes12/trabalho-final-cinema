@@ -8,9 +8,8 @@ import java.util.Scanner;
 
 public class FuncoesAdmin {
 
-    /**
-     * Autentica um administrador com base no nome de utilizador e senha
-     * fornecidos.
+    /** Autentica um administrador 
+     * 
      *
      *
      * @param username O nome de utilizador do administrador a ser autenticado.
@@ -38,8 +37,8 @@ public class FuncoesAdmin {
         return false;
     }
 
-    /**
-     * funçao para consulta dos ficheiros
+    /** funçao para consulta dos ficheiros
+     * 
      *
      * @throws FileNotFoundException se o ficheiro não for encontrado
      */
@@ -110,8 +109,8 @@ public class FuncoesAdmin {
         } while (op != 0);
     }
 
-    /**
-     * Funçao estatisticas de venda
+    /** Funçao estatisticas de venda
+     * 
      *
      * @throws FileNotFoundException quando nao encontra o ficheiro
      */
@@ -128,8 +127,8 @@ public class FuncoesAdmin {
         }
     }
 
-    /**
-     * funçao que dá o valor total da receita
+    /** funçao que dá o valor total da receita
+     * 
      *
      * @return total da receita
      * @throws FileNotFoundException quando nao encontra o ficheiro
@@ -158,8 +157,8 @@ public class FuncoesAdmin {
 
     }
 
-    /**
-     * Função que mostra a receita por sala
+    /** Função que mostra a receita por sala
+     * 
      *
      * @throws FileNotFoundException caso nao encontre o ficheiro
      */
@@ -201,8 +200,8 @@ public class FuncoesAdmin {
         sc.close();
     }
 
-    /**
-     * Função que mostra a receita de um filme específico dado o seu título
+    /** Função que mostra a receita de um filme específico dado o seu título
+     * 
      *
      * @throws FileNotFoundException caso nao encontre o ficheiro
      */
@@ -243,8 +242,8 @@ public class FuncoesAdmin {
 
     }
 
-    /**
-     * Mostra os top 3 filmes com maior receita
+    /** Mostra os top 3 filmes com maior receita
+     * 
      *
      * @throws FileNotFoundException
      */

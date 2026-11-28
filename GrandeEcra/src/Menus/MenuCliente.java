@@ -53,7 +53,7 @@ public class MenuCliente {
                         reservarBilhetes();
                         break;
                     case 6:
-                        // Chamar função para recomendar filmes
+                        recomendarFilmes();
                         break;
                     case 7:
                         // Chamar função para quiz cinematográfico

@@ -204,6 +204,10 @@ public class FuncoesCliente {
 
     }
 
+    /**
+     * Função para reservar bilhetes para uma sala de cinema.
+     *
+     */
     public static void reservarBilhetes() {
 
         String[] linhaSala = {"A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"};
@@ -279,10 +283,87 @@ public class FuncoesCliente {
                 }
                 escreverMatriz(caminhoFicheiro, matrizSala, ";");
                 System.out.println("***** Reserva concluída *****");
-                System.out.println("Sala: " + nomeSala + "| Lugares: " + lugarReservados + "| Total: " + quantidadeBilhetes);
+                System.out.println("Sala: " + nomeSala + " | Lugares: " + lugarReservados + " | Total: " + quantidadeBilhetes);
             }
         } catch (FileNotFoundException e) {
             System.out.println("Erro: Ficheiro da sala não encontrado.");
         }
     }
+
+    /** Função recomendar filmes e apresentar os 3 filmes elegiveis
+     * 
+     */
+    public static void recomendarFilmes() {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Introduza a idade: ");
+        int idade = sc.nextInt();
+        System.out.print("Introduza o género preferido: ");
+        sc.nextLine(); // consumir a quebra de linha pendente
+        String genero = sc.nextLine();
+        System.out.print("Introduza o tempo disponível (em minutos): ");
+        int tempoDisponivel = sc.nextInt();
+        System.out.print("Introduza o ano minimo de lançamento: ");
+        int anoMinimo = sc.nextInt();
+
+        try {
+            String[][] filmes = lerFicheiroParaMatriz("GrandeEcra/GrandeEcra_Ficheiros/GrandeEcra_Filmes.csv", ";");
+            int[] pontos = new int[filmes.length];
+
+            for (int i = 0; i < filmes.length; i++) {
+                int ano = Integer.parseInt(filmes[i][4]);
+                int duracao = Integer.parseInt(filmes[i][5]);
+                int idadeMinima = Integer.parseInt(filmes[i][6]);
+                double classificacao = Double.parseDouble(filmes[i][7]);
+
+                if (idade < idadeMinima) {
+                    pontos[i] = -1;
+                } else {
+                    if (filmes[i][2].equalsIgnoreCase(genero)) {
+                        pontos[i] += 30;
+                    }
+                    if (duracao <= tempoDisponivel) {
+                        pontos[i] += 20;
+                    }
+                    if (ano >= anoMinimo) {
+                        pontos[i] += 10;
+                    }
+                    if (classificacao >= 8.0) {
+                        pontos[i] += 20;
+                    }
+                    if (classificacao >= 9.0) {
+                        pontos[i] += 10;
+                    }
+                }
+            }
+            boolean filmeEncontrado = false;
+            for (int i = 0; i < 3; i++) {
+                // inicializar as variaveis
+                int maior = pontos[0];
+                int posMaior = 0;
+
+                // procura o maior entre os restantes filmes
+                for (int j = 1; j < filmes.length; j++) {
+                    if (pontos[j] > maior) {
+                        maior = pontos[j];
+                        posMaior = j;
+                    }
+                }
+                if (maior != -1) {
+                    System.out.println((i + 1) + ". " + filmes[posMaior][1] + " | " + filmes[posMaior][2] + " | " + filmes[posMaior][5] + " min" + " | " + filmes[posMaior][7] + " | " + pontos[posMaior] + " pontos");
+                    pontos[posMaior] = -1;
+                    filmeEncontrado = true;
+                }
+            }
+            if (!filmeEncontrado) {
+                System.out.println("Nenhum filme recomendado.");
+            }
+
+        } catch (FileNotFoundException e) {
+            System.out.println("Erro: ficheiro dos filmes não encontrado.");
+        }
+
+    }
+
 }
