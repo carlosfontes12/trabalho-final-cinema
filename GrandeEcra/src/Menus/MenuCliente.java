@@ -6,8 +6,8 @@ import java.util.Scanner;
 
 public class MenuCliente {
 
-    /**
-     * Exibe o menu do cliente, permitindo ao utilizador escolher entre várias opções relacionadas com filmes e reservas.
+    /** Exibe o menu do cliente
+     *
      */
 
     public static void menuCliente() {
@@ -56,7 +56,7 @@ public class MenuCliente {
                         recomendarFilmes();
                         break;
                     case 7:
-                        // Chamar função para quiz cinematográfico
+                        quizFilmes();
                         break;
                     case 0:
                         System.out.println("A voltar...");

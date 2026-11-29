@@ -118,8 +118,8 @@ public class BibliotecaFicheiros {
         pw.close();
     }
 
-    /**
-     * Função que copia o conteúdo de um ficheiro para outro ficheiro
+    /**Função que copia o conteúdo de um ficheiro para outro ficheiro
+     * 
      *
      *
      * @param caminhoOriginal Caminho do ficheiro original (que contém a
@@ -163,8 +163,8 @@ public class BibliotecaFicheiros {
 
     }
 
-    /**
-     * funçao para contar linhas de um ficheiro
+    /**Função para contar linhas de um ficheiro
+     * 
      *
      * @param caminho do ficheiro
      * @return o numero de linhas do ficheiro

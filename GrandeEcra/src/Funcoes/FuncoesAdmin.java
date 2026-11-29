@@ -235,7 +235,7 @@ public class FuncoesAdmin {
         }
         sc.close();
         if (contadorFilme == 0) {
-            System.out.println("Não existe vendas para o filme " + tituloFilme);
+            System.out.println("Não existem vendas para o filme " + tituloFilme);
         } else {
             System.out.println("Receita do filme " + tituloFilme + ": " + receitaFilme + "€" + " | Bilhetes: " + contadorFilme);
         }

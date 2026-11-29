@@ -4,12 +4,13 @@ import static Funcoes.BibliotecaFicheiros.*;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.InputMismatchException;
+import java.util.Random;
 import java.util.Scanner;
 
 public class FuncoesCliente {
 
-    /**
-     * funçao para consultar cartaz
+    /** funçao para consultar cartaz
+     * 
      *
      */
     public static void consultarCartaz() {
@@ -27,8 +28,8 @@ public class FuncoesCliente {
         }
     }
 
-    /**
-     * Funçao para criar novo registo
+    /** Funçao para criar novo registo
+     * 
      */
     public static void novoRegisto() {
 
@@ -52,8 +53,8 @@ public class FuncoesCliente {
 
     }
 
-    /**
-     * Função para pesquisar filmes por género
+    /** Função para pesquisar filmes por género
+     * 
      *
      */
     public static void pesquisarFilme() {
@@ -76,7 +77,7 @@ public class FuncoesCliente {
                 String linha = sc.nextLine();
                 String[] linhaSeparada = linha.split(";");
                 if (linhaSeparada[2].equalsIgnoreCase(generoProcurado)) {
-                    System.out.println("Titulo: " + linhaSeparada[1] + " | Realizador: " + linhaSeparada[3] + " |" + "Ano: " + linhaSeparada[4] + "| " + "Duração: " + linhaSeparada[5] + " |" + "Idade Minima: " + linhaSeparada[6] + " | " + "Classificação: " + linhaSeparada[7]);
+                    System.out.println("Titulo: " + linhaSeparada[1] + " | Realizador: " + linhaSeparada[3] + " | Ano: " + linhaSeparada[4] + " | Duração: " + linhaSeparada[5] + " | Idade Minima: " + linhaSeparada[6] + " | " + "Classificação: " + linhaSeparada[7]);
                     encontrado = true;
                 }
             }
@@ -90,8 +91,7 @@ public class FuncoesCliente {
         }
     }
 
-    /**
-     * Função para visualizar o mapa de uma sala
+    /** Função para visualizar o mapa de uma sala
      *
      * @return void
      */
@@ -109,8 +109,8 @@ public class FuncoesCliente {
 
     }
 
-    /**
-     * Escolhe uma sala de cinema entre as opções disponíveis.
+    /** Função para escolher sala
+     * 
      *
      * @return nome da sala escolhida (Mar, Terra ou Sol)
      */
@@ -150,8 +150,8 @@ public class FuncoesCliente {
         return nomeSala;
     }
 
-    /**
-     * Mostra o mapa da sala de cinema e retorna o número de lugares livres.
+    /** Funçao para mostrar o mapa da sala de cinema 
+     * 
      *
      * @param nomeSala nome da sala de cinema (Mar, Terra ou Sol)
      * @param matrizSala matriz que representa os lugares da sala (1 - ocupado,
@@ -204,8 +204,8 @@ public class FuncoesCliente {
 
     }
 
-    /**
-     * Função para reservar bilhetes para uma sala de cinema.
+    /** Função para reservar bilhetes para uma sala de cinema.
+     * 
      *
      */
     public static void reservarBilhetes() {
@@ -290,8 +290,9 @@ public class FuncoesCliente {
         }
     }
 
-    /** Função recomendar filmes e apresentar os 3 filmes elegiveis
+    /** Função recomendar filmes
      * 
+     *
      */
     public static void recomendarFilmes() {
 
@@ -362,6 +363,117 @@ public class FuncoesCliente {
 
         } catch (FileNotFoundException e) {
             System.out.println("Erro: ficheiro dos filmes não encontrado.");
+        }
+
+    }
+
+    /** Funçao quizz de filmes
+     *
+     */
+    public static void quizFilmes() {
+
+        Random rd = new Random();
+        Scanner sc = new Scanner(System.in);
+
+        int numeroPergunta = 0;
+        String nomeModalidade = "";
+        int op;
+
+        do {
+            System.out.println("\n1 - Curta-Metragem");
+            System.out.println("2 - Longa-Metragem");
+            System.out.println("3 - Saga completa");
+
+            System.out.print("Escolha a modalidade: ");
+            try {
+                op = sc.nextInt();
+            } catch (InputMismatchException e) {
+                sc.nextLine(); // limpar o buffer do scanner
+                op = -1;
+            }
+            switch (op) {
+                case 1:
+                    numeroPergunta = 5;
+                    nomeModalidade = "Curta-Metragem";
+                    System.out.println("***** Quiz Cinematografico - " + nomeModalidade);
+                    break;
+                case 2:
+                    numeroPergunta = 10;
+                    nomeModalidade = "Longa-Metragem";
+                    System.out.println("***** Quiz Cinematografico - " + nomeModalidade);
+                    break;
+                case 3:
+                    numeroPergunta = 20;
+                    nomeModalidade = "Saga completa";
+                    System.out.println("***** Quiz Cinematografico - " + nomeModalidade);
+                    break;
+                default:
+                    System.out.println("Opção inválida!");
+                    break;
+            }
+
+        } while (op < 1 || op > 3);
+        try {
+            String[][] todasPerguntas = lerFicheiroParaMatriz("GrandeEcra/GrandeEcra_Ficheiros/GrandeEcra_Quiz.csv", ";");
+            boolean[] perguntasUsadas = new boolean[todasPerguntas.length];
+
+            int corretas = 0;
+            int incorretas = 0;
+            for (int i = 0; i < numeroPergunta; i++) {
+                int indexSorteado;
+                do {
+                    indexSorteado = rd.nextInt(todasPerguntas.length);
+                } while (perguntasUsadas[indexSorteado]);
+                perguntasUsadas[indexSorteado] = true;
+
+                System.out.println("Pergunta " + (i + 1) + " de " + numeroPergunta + ": " + todasPerguntas[indexSorteado][0]);
+
+                System.out.println("1. " + todasPerguntas[indexSorteado][1]);
+                System.out.println("2. " + todasPerguntas[indexSorteado][2]);
+                System.out.println("3. " + todasPerguntas[indexSorteado][3]);
+                System.out.println("4. " + todasPerguntas[indexSorteado][4]);
+
+                int resposta;
+
+                do {
+                    System.out.print("Resposta: ");
+                    try {
+                        resposta = sc.nextInt();
+                    } catch (InputMismatchException e) {
+                        System.out.println("Por favor, insira um número válido.");
+                        sc.next(); // Limpa o buffer do scanner
+                        resposta = -1; // Define uma resposta inválida para continuar o loop
+                    }
+                } while (resposta < 1 || resposta > 4);
+
+                if (resposta == Integer.parseInt(todasPerguntas[indexSorteado][5])) {
+                    System.out.println("Resposta correta!");
+                    corretas++;
+                } else {
+
+                    System.out.println("Resposta incorreta. A resposta correta é: " + todasPerguntas[indexSorteado][5]);
+                }
+            }
+            incorretas = numeroPergunta - corretas;
+            double percentagem = (double)(corretas) / numeroPergunta * 100;
+            System.out.println("***** QUIZ TERMINADO *****");
+            System.out.println("Corretas: " + corretas + "/" + numeroPergunta + " | Incorretas: " + incorretas + "/" + numeroPergunta);
+            System.out.println("Percentagem de sucesso: " + percentagem + "%");
+
+            if (percentagem == 100) {
+                System.out.println("Classificação:Óscar de Ouro");
+            } else if (percentagem >= 75) {
+                System.out.println("Classificação:Spielberg da freguesia");
+            } else if (percentagem >= 50) {
+                System.out.println("Classificação:Cinéfilo de bancada");
+            } else if (percentagem >= 25) {
+                System.out.println("Classificação:Só vê ao domingo à tarde");
+            } else {
+                System.out.println("Classificação:Só veio pelas pipocas");
+            }
+
+        } catch (FileNotFoundException e) {
+            System.out.println("Erro: ficheiro do quiz não encontrado.");
         }
 
     }
