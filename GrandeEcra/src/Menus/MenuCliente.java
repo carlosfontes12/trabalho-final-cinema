@@ -7,9 +7,7 @@ import java.util.Scanner;
 public class MenuCliente {
 
     /** Exibe o menu do cliente
-     *
      */
-
     public static void menuCliente() {
 
         Scanner input = new Scanner(System.in);

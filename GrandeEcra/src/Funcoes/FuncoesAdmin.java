@@ -8,9 +8,7 @@ import java.util.Scanner;
 
 public class FuncoesAdmin {
 
-    /** Autentica um administrador 
-     * 
-     *
+    /** Autentica um administrador
      *
      * @param username O nome de utilizador do administrador a ser autenticado.
      * @param password A senha do administrador a ser autenticada.
@@ -37,8 +35,7 @@ public class FuncoesAdmin {
         return false;
     }
 
-    /** funçao para consulta dos ficheiros
-     * 
+    /** Mostra um submenu com os 9 ficheiros e imprime o ficheiro escolhido.
      *
      * @throws FileNotFoundException se o ficheiro não for encontrado
      */
@@ -109,10 +106,10 @@ public class FuncoesAdmin {
         } while (op != 0);
     }
 
-    /** Funçao estatisticas de venda
-     * 
+    /** Mostra o total de bilhetes vendidos, a receita total e o valor médio por
+     * bilhete.
      *
-     * @throws FileNotFoundException quando nao encontra o ficheiro
+     * @throws FileNotFoundException quando não encontra o ficheiro
      */
     public static void estatisticasGeraisVendas() throws FileNotFoundException {
 
@@ -127,11 +124,10 @@ public class FuncoesAdmin {
         }
     }
 
-    /** funçao que dá o valor total da receita
-     * 
+    /** Função que dá o valor total da receita
      *
      * @return total da receita
-     * @throws FileNotFoundException quando nao encontra o ficheiro
+     * @throws FileNotFoundException quando não encontra o ficheiro
      */
     public static double receitaTotal() throws FileNotFoundException {
 
@@ -158,9 +154,8 @@ public class FuncoesAdmin {
     }
 
     /** Função que mostra a receita por sala
-     * 
      *
-     * @throws FileNotFoundException caso nao encontre o ficheiro
+     * @throws FileNotFoundException caso não encontre o ficheiro
      */
     public static void receitaSala() throws FileNotFoundException {
 
@@ -174,7 +169,7 @@ public class FuncoesAdmin {
         //salta o cabeçalho
         sc.nextLine();
 
-        // percorre o ficheiro e faz o somatorio do total
+        // soma a receita e conta os bilhetes de cada sala
         while (sc.hasNextLine()) {
 
             String linhaAtual = sc.nextLine();
@@ -201,9 +196,8 @@ public class FuncoesAdmin {
     }
 
     /** Função que mostra a receita de um filme específico dado o seu título
-     * 
      *
-     * @throws FileNotFoundException caso nao encontre o ficheiro
+     * @throws FileNotFoundException caso não encontre o ficheiro
      */
     public static void receitaFilme() throws FileNotFoundException {
 
@@ -222,7 +216,7 @@ public class FuncoesAdmin {
         //salta o cabeçalho
         sc.nextLine();
 
-        // percorre o ficheiro e faz o somatorio do total
+        // soma a receita e conta os bilhetes do filme pedido
         while (sc.hasNextLine()) {
 
             String linhaAtual = sc.nextLine();
@@ -243,9 +237,8 @@ public class FuncoesAdmin {
     }
 
     /** Mostra os top 3 filmes com maior receita
-     * 
      *
-     * @throws FileNotFoundException
+     * @throws FileNotFoundException se um ficheiro não for encontrado
      */
     public static void topFilmes() throws FileNotFoundException {
 
@@ -259,6 +252,7 @@ public class FuncoesAdmin {
         //salta o cabeçalho
         sc.nextLine();
 
+        // somar a receita e os bilhetes de cada filme (uma só leitura do ficheiro)
         while (sc.hasNextLine()) {
             String linhaAtual = sc.nextLine();
             String[] linhaSeparada = linhaAtual.split(";");
@@ -291,11 +285,10 @@ public class FuncoesAdmin {
 
     }
 
-    /**Função que permite resetar a lotação de uma sala específica.
+    /** Função que permite resetar a lotação de uma sala específica.
      * O utilizador escolhe a sala e confirma a reposição da lotação.
-     * 
      *
-     * @throws FileNotFoundException
+     * @throws FileNotFoundException se um ficheiro não for encontrado
      */
     public static void resetarSala() throws FileNotFoundException {
 

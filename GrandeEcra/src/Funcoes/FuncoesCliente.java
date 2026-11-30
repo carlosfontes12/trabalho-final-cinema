@@ -9,9 +9,7 @@ import java.util.Scanner;
 
 public class FuncoesCliente {
 
-    /** funçao para consultar cartaz
-     * 
-     *
+    /** Lê e imprime o ficheiro do cartaz.
      */
     public static void consultarCartaz() {
         File ficheiro = new File("GrandeEcra/GrandeEcra_Ficheiros/GrandeEcra_Cartaz.txt");
@@ -28,8 +26,7 @@ public class FuncoesCliente {
         }
     }
 
-    /** Funçao para criar novo registo
-     * 
+    /** Pede o nome, o email e o contacto do cliente e mostra os dados.
      */
     public static void novoRegisto() {
 
@@ -54,8 +51,6 @@ public class FuncoesCliente {
     }
 
     /** Função para pesquisar filmes por género
-     * 
-     *
      */
     public static void pesquisarFilme() {
 
@@ -92,8 +87,6 @@ public class FuncoesCliente {
     }
 
     /** Função para visualizar o mapa de uma sala
-     *
-     * @return void
      */
     public static void visualizarMapaSala() {
 
@@ -110,7 +103,6 @@ public class FuncoesCliente {
     }
 
     /** Função para escolher sala
-     * 
      *
      * @return nome da sala escolhida (Mar, Terra ou Sol)
      */
@@ -150,8 +142,7 @@ public class FuncoesCliente {
         return nomeSala;
     }
 
-    /** Funçao para mostrar o mapa da sala de cinema 
-     * 
+    /** Função para mostrar o mapa da sala de cinema
      *
      * @param nomeSala nome da sala de cinema (Mar, Terra ou Sol)
      * @param matrizSala matriz que representa os lugares da sala (1 - ocupado,
@@ -191,7 +182,7 @@ public class FuncoesCliente {
             System.out.println(); // muda de linha no fim de cada fila
         }
 
-        // estatísticas: dentro do try, mas fora dos dois for (correm uma só vez)
+        // estatísticas da sala (calculadas uma só vez, depois do mapa)
         System.out.println();
         double totalLugares = contadorLugaresOcupados + contadorLugaresLivres;
         double taxaOcupacao = (contadorLugaresOcupados / totalLugares) * 100;
@@ -204,9 +195,7 @@ public class FuncoesCliente {
 
     }
 
-    /** Função para reservar bilhetes para uma sala de cinema.
-     * 
-     *
+    /** Reserva um ou vários lugares numa sala e guarda a reserva no ficheiro.
      */
     public static void reservarBilhetes() {
 
@@ -242,7 +231,7 @@ public class FuncoesCliente {
                 } while (quantidadeBilhetes < 1 || quantidadeBilhetes > livres);
 
                 String lugarReservados = "";
-                // pedir a fila para cada bilhete
+                // para cada bilhete, pedir a fila e o lugar até ser aceite
                 for (int i = 0; i < quantidadeBilhetes; i++) {
                     System.out.println("Bilhete: " + (i + 1));
                     boolean lugarAceite = false;
@@ -252,22 +241,18 @@ public class FuncoesCliente {
                         String fila = sc.next();
 
                         int posicaoFila = -1;
-                        // verificar se a fila introduzida é válida
+                        // procurar a posição da fila no vetor das letras (-1 = não existe)
                         for (int j = 0; j < linhaSala.length; j++) {
                             if (linhaSala[j].equals(fila)) {
                                 posicaoFila = j;
                             }
-                        }
-                        if (posicaoFila == -1) {
-                            System.out.println("Fila inválida: " + fila);
-                        } else {
-                            System.out.println("Fila válida: " + linhaSala[posicaoFila]);
                         }
                         // pedir o lugar para cada bilhete
                         System.out.print("Introduza o lugar: ");
                         int lugar = sc.nextInt();
                         int posicaoLugar = lugar - 1;
 
+                        // validar o lugar: não existe / ocupado / livre (marcar com "1")
                         if (posicaoFila == -1 || posicaoFila >= matrizSala.length
                                 || posicaoLugar < 0 || posicaoLugar >= matrizSala[0].length) {
                             System.out.println("Lugar inválido.");
@@ -281,6 +266,7 @@ public class FuncoesCliente {
                         }
                     } while (!lugarAceite);
                 }
+                // guardar a sala atualizada no ficheiro
                 escreverMatriz(caminhoFicheiro, matrizSala, ";");
                 System.out.println("***** Reserva concluída *****");
                 System.out.println("Sala: " + nomeSala + " | Lugares: " + lugarReservados + " | Total: " + quantidadeBilhetes);
@@ -290,9 +276,8 @@ public class FuncoesCliente {
         }
     }
 
-    /** Função recomendar filmes
-     * 
-     *
+    /** Pede os dados do cliente, pontua cada filme e mostra os 3 mais
+     * recomendados.
      */
     public static void recomendarFilmes() {
 
@@ -312,6 +297,7 @@ public class FuncoesCliente {
             String[][] filmes = lerFicheiroParaMatriz("GrandeEcra/GrandeEcra_Ficheiros/GrandeEcra_Filmes.csv", ";");
             int[] pontos = new int[filmes.length];
 
+            // calcular os pontos de cada filme (-1 = excluído pela idade)
             for (int i = 0; i < filmes.length; i++) {
                 int ano = Integer.parseInt(filmes[i][4]);
                 int duracao = Integer.parseInt(filmes[i][5]);
@@ -340,7 +326,7 @@ public class FuncoesCliente {
             }
             boolean filmeEncontrado = false;
             for (int i = 0; i < 3; i++) {
-                // inicializar as variaveis
+                // começa a procura assumindo que o primeiro filme é o maior
                 int maior = pontos[0];
                 int posMaior = 0;
 
@@ -367,8 +353,8 @@ public class FuncoesCliente {
 
     }
 
-    /** Funçao quizz de filmes
-     *
+    /** Quiz de escolha múltipla: o utilizador escolhe a modalidade e responde a
+     * perguntas aleatórias, sem repetir.
      */
     public static void quizFilmes() {
 
@@ -420,6 +406,7 @@ public class FuncoesCliente {
             int corretas = 0;
             int incorretas = 0;
             for (int i = 0; i < numeroPergunta; i++) {
+                // sortear uma pergunta que ainda não tenha saído
                 int indexSorteado;
                 do {
                     indexSorteado = rd.nextInt(todasPerguntas.length);

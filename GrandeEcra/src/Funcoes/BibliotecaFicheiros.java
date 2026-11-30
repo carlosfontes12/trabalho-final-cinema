@@ -7,13 +7,12 @@ import java.util.Scanner;
 
 public class BibliotecaFicheiros {
 
-    /** Funçao que conta o numero de colunas do ficheiro
-     * 
+    /** Função que conta o número de colunas do ficheiro
      *
      * @param caminho para o ficheiro
      * @param separador usado
-     * @return
-     * @throws FileNotFoundException quando nao encontra o ficheiro
+     * @return número de colunas da primeira linha
+     * @throws FileNotFoundException quando não encontra o ficheiro
      */
     public static int contarColunasFicheiro(String caminho, String separador) throws FileNotFoundException {
 
@@ -29,9 +28,9 @@ public class BibliotecaFicheiros {
 
     /** Função que lê o conteúdo de um ficheiro para uma matriz, excluindo
      * cabeçalho
-     * 
      *
      * @param caminho Caminho para o ficheiro
+     * @param separador caracter que separa as colunas
      * @return Matriz (String) c/ o conteúdo do ficheiro
      * @throws FileNotFoundException Caso o ficheiro não seja encontrado
      */
@@ -66,7 +65,6 @@ public class BibliotecaFicheiros {
     }
 
     /** Função que imprime uma matriz
-     * 
      *
      * @param matriz Matriz a ser impressa
      */
@@ -82,7 +80,6 @@ public class BibliotecaFicheiros {
     }
 
     /** Função que imprime um ficheiro
-     * 
      *
      * @param caminho Caminho para o ficheiro a ser impresso (com extensão:
      * .txt, .csv, etc)
@@ -100,8 +97,7 @@ public class BibliotecaFicheiros {
         sc.close();
     }
 
-    /**Função que escreve, num ficheiro
-     * 
+    /** Função que escreve, num ficheiro
      *
      * @param caminho Caminho para o ficheiro a ser escrito
      * @param conteudo Conteúdo que queremos escrever
@@ -118,9 +114,7 @@ public class BibliotecaFicheiros {
         pw.close();
     }
 
-    /**Função que copia o conteúdo de um ficheiro para outro ficheiro
-     * 
-     *
+    /** Função que copia o conteúdo de um ficheiro para outro ficheiro
      *
      * @param caminhoOriginal Caminho do ficheiro original (que contém a
      * informação)
@@ -146,6 +140,12 @@ public class BibliotecaFicheiros {
 
     }
 
+    /** Soma todos os números inteiros de um ficheiro.
+     *
+     * @param caminho Caminho para o ficheiro
+     * @return a soma dos números do ficheiro
+     * @throws FileNotFoundException quando não encontra o ficheiro
+     */
     public static int somarNumerosFicheiro(String caminho) throws FileNotFoundException {
 
         File ficheiro = new File(caminho);
@@ -163,12 +163,11 @@ public class BibliotecaFicheiros {
 
     }
 
-    /**Função para contar linhas de um ficheiro
-     * 
+    /** Função para contar linhas de um ficheiro
      *
      * @param caminho do ficheiro
-     * @return o numero de linhas do ficheiro
-     * @throws FileNotFoundException quando nao encontra o ficheiro
+     * @return o número de linhas do ficheiro
+     * @throws FileNotFoundException quando não encontra o ficheiro
      */
     public static int contarLinhasFicheiro(String caminho) throws FileNotFoundException {
 
@@ -187,6 +186,12 @@ public class BibliotecaFicheiros {
 
     }
 
+    /** Conta as palavras de um ficheiro.
+     *
+     * @param caminho Caminho para o ficheiro
+     * @return o número de palavras do ficheiro
+     * @throws FileNotFoundException quando não encontra o ficheiro
+     */
     public static int contarPalavrasFicheiro(String caminho) throws FileNotFoundException {
 
         File ficheiro = new File(caminho);
@@ -204,13 +209,12 @@ public class BibliotecaFicheiros {
 
     }
 
-    /**Lê um ficheiro CSV e retorna o seu conteúdo como uma matriz de strings
-     * sem cabeçalho.
-     *
+    /** Lê um ficheiro sem cabeçalho (ex.: salas) para uma matriz, incluindo
+     * todas as linhas.
      *
      * @param caminho do ficheiro CSV
      * @param separador utilizado no ficheiro CSV
-     * @return matriz de strings com os dados do ficheiro, sem o cabeçalho
+     * @return matriz com todas as linhas do ficheiro
      * @throws FileNotFoundException quando não encontra o ficheiro
      */
     public static String[][] lerFicheiroParaMatrizSemCabecalho(String caminho, String separador) throws FileNotFoundException {
@@ -240,14 +244,13 @@ public class BibliotecaFicheiros {
         return matriz;
     }
 
-    /**Escreve uma matriz de strings num ficheiro CSV utilizando o separador
+    /** Escreve uma matriz de strings num ficheiro CSV utilizando o separador
      * especificado.
-     *
      *
      * @param caminho caminho do ficheiro CSV onde a matriz será escrita
      * @param matriz matriz de strings a ser escrita no ficheiro CSV
      * @param separador separador a ser utilizado no ficheiro CSV
-     * @throws FileNotFoundException quando não encontra o ficheiro
+     * @throws FileNotFoundException se não for possível criar ou escrever o ficheiro
      */
     public static void escreverMatriz(String caminho, String[][] matriz, String separador) throws FileNotFoundException {
 

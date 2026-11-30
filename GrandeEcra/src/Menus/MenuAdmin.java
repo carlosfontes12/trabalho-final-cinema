@@ -7,8 +7,7 @@ import java.util.Scanner;
 
 public class MenuAdmin {
 
-    /**Exibe o menu do administrador
-     * 
+    /** Exibe o menu do administrador
      */
     public static void menuAdmin() throws FileNotFoundException {
         Scanner input = new Scanner(System.in);

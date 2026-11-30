@@ -8,8 +8,7 @@ import java.util.Scanner;
 
 public class MenuInicial {
 
-    /**Exibe o copyright
-     * 
+    /** Exibe o copyright
      */
     public static void mostrarCopyright() {
         File ficheiro = new File("GrandeEcra/GrandeEcra_Ficheiros/GrandeEcra_Copyright.txt");
@@ -26,8 +25,7 @@ public class MenuInicial {
         }
     }
 
-    /**Exibe o menu inicial
-     * 
+    /** Exibe o menu inicial
      */
     public static void menuInicial() {
 
@@ -96,6 +94,8 @@ public class MenuInicial {
 
     }
 
+    /** Ponto de entrada do programa: abre o menu inicial.
+     */
     public static void main(String[] args) {
         menuInicial();
 
